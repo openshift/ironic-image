@@ -83,6 +83,8 @@ httpcore===1.0.9
 idna===3.10
 ifaddr===0.2.0
 jwcrypto===1.5.8
+# Required by WebOb on Python 3.13+; the RHEL 9 / Python 3.12 build skips it.
+legacy-cgi===2.6.4; python_version >= "3.13"
 ncclient[libssh]===0.7.1
 ntc-templates===6.1.0
 osc-lib===3.2.0
