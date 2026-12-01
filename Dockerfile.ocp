@@ -54,14 +54,12 @@ COPY prepare-image.sh prepare-ipxe.sh configure-nonroot.sh python-config.sh scri
 COPY patches/ /patches/
 
 # Install Python packages from pre-built wheels (mounted from wheel-builder stage)
-# Add PQC support until we have pqc enabled ubi minimal images available
 RUN --mount=from=wheel-builder,source=/wheels,target=/wheels \
     set -euxo pipefail && \
     prepare-image.sh && \
     rm -f /bin/prepare-image.sh && \
     /bin/prepare-ipxe.sh && \
-    rm -f /bin/prepare-ipxe.sh && \
-    update-crypto-policies --set DEFAULT:PQ
+    rm -f /bin/prepare-ipxe.sh
 
 # IRONIC #
 COPY --from=builder /tmp/uefi_esp_*.img /templates/

@@ -5,6 +5,53 @@ set -euxo pipefail
 . /bin/python-config.sh
 configure_python
 
+configure_crypto_policy()
+{
+    local openssl_policy=/etc/crypto-policies/back-ends/opensslcnf.config
+    local pqc_groups='^[[:space:]]*Groups[[:space:]]*=.*ML[-_]?KEM'
+    local policy module
+    local VERSION_ID=
+
+    . /etc/os-release
+    policy="$(update-crypto-policies --show)"
+
+    # RHEL 10.1+ enables PQC in DEFAULT; keep an already suitable policy.
+    if grep -Eiq "${pqc_groups}" "${openssl_policy}"; then
+        echo "Crypto policy ${policy} already enables ML-KEM TLS groups"
+        return 0
+    fi
+
+    # Do not weaken or override FIPS or an explicit PQC opt-out.
+    if [[ "${policy}" == FIPS* || ":${policy}:" == *:NO-PQ:* ]]; then
+        echo "ERROR: crypto policy ${policy} does not enable PQC; refusing to override it" >&2
+        return 1
+    fi
+
+    case "${VERSION_ID}" in
+        9.*)
+            module=PQ
+            ;;
+        10.0)
+            dnf install -y crypto-policies-pq-preview
+            module=TEST-PQ
+            ;;
+        *)
+            echo "ERROR: crypto policy ${policy} does not enable PQC on RHEL ${VERSION_ID}" >&2
+            return 1
+            ;;
+    esac
+
+    # Preserve the base policy and existing subpolicies without duplicating PQ.
+    if [[ ":${policy}:" != *:"${module}":* ]]; then
+        policy="${policy}:${module}"
+    fi
+    update-crypto-policies --set "${policy}"
+    if ! grep -Eiq "${pqc_groups}" "${openssl_policy}"; then
+        echo "ERROR: updated crypto policy does not enable ML-KEM TLS groups" >&2
+        return 1
+    fi
+}
+
 echo "install_weak_deps=False" >> /etc/dnf/dnf.conf
 # Tell RPM to skip installing documentation
 echo "tsflags=nodocs" >> /etc/dnf/dnf.conf
@@ -32,6 +79,8 @@ if [[ -f /tmp/main-packages-list.ocp ]]; then
 
     IRONIC_UID=1002
     IRONIC_GID=1003
+
+    configure_crypto_policy
 
     dnf install -y "${PYTHON_PACKAGE_PREFIX}-pip" patch
 
