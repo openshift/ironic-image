@@ -1,4 +1,4 @@
-ironic @ git+https://github.com/openshift/openstack-ironic@151f146f68c35496f47a6aaa8cbabe1142cbacb5
+ironic @ git+https://github.com/openshift/openstack-ironic@88bf6332696a8e0a516cba4fb910e80d8bd72df1
 sushy @ git+https://github.com/openshift/openstack-sushy@7e116d10fef7b81bb15a99887697896ff5e31647
 
 proliantutils===2.16.3
