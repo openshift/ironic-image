@@ -1,4 +1,4 @@
-ironic @ git+https://github.com/openshift/openstack-ironic@53e7644b9347de21e8672342972d4a423b67b97d
+ironic @ git+https://github.com/openshift/openstack-ironic@af3c31ec5b9df2b23c11da855ef2b1f83192017d
 ironic-inspector @ git+https://github.com/openshift/openstack-ironic-inspector@de56b734e9f52294e622863814141b7b20201cad
 ironic-lib @ git+https://github.com/openshift/openstack-ironic-lib@eb085accdbfd8824d3e2a697a56e89820941164a
 sushy @ git+https://github.com/openshift/openstack-sushy@45b2933b76a9a80cf6f36fa6296f6c17e397b8c6
