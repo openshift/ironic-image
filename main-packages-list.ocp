@@ -42,7 +42,7 @@ python3.12-lxml >= 3.3.0
 python3.12-mako
 python3.12-markupsafe >= 2.1.1-4.el9
 python3.12-more-itertools >= 2.6
-python3.12-msgpack >= 0.6.2-2.el9
+python3.12-msgpack >= 1.0.5-4.el9ocp
 python3.12-numpy
 python3.12-openvswitch >= 2.8.0
 python3.12-oslo-i18n >= 3.15.3
