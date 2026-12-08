@@ -11,9 +11,9 @@
 # Note: this will fail CI checks (check-requirements.sh) and the downstream
 # Cachito build pipeline, so revert before submitting a PR.
 
-ironic @ git+https://github.com/openshift/openstack-ironic@d1cf55b459fd15725c5cf6bc79785ebe58287769
+ironic @ git+https://github.com/openshift/openstack-ironic@3a23a6af54991893992b7fdc8ce563b151304577
 ironic-prometheus-exporter @ git+https://github.com/openshift/openstack-ironic-prometheus-exporter@87e6f36f732ddd4d72f13739e03901626546b187
-sushy @ git+https://github.com/openshift/openstack-sushy@07d55e48122f821f2854a6c9931671d30ec0d035
+sushy @ git+https://github.com/openshift/openstack-sushy@d63b14d1f8448b02b9a501d939f778385d9ced55
 networking-generic-switch @ git+https://github.com/openshift/openstack-networking-generic-switch@747b474d376c3dcdddaae029b055f959e05915c9
 
 # DIRECT DEPENDENCIES
