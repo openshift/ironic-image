@@ -11,7 +11,7 @@
 # Note: this will fail CI checks (check-requirements.sh) and the downstream
 # Cachito build pipeline, so revert before submitting a PR.
 
-ironic @ git+https://github.com/openshift/openstack-ironic@f9cad98f35874c378eba97c1f6c8dcb240a70397
+ironic @ git+https://github.com/openshift/openstack-ironic@c7faf9a72df27bcb7215fc88bc5faf316723777d
 ironic-prometheus-exporter @ git+https://github.com/openshift/openstack-ironic-prometheus-exporter@b13452c56e888f4414557844c28dd8faa1facd5a
 sushy @ git+https://github.com/openshift/openstack-sushy@fed6f7b0ad50bbf51a59f3c4ef90b4cd5a328fd6
 networking-generic-switch @ git+https://github.com/openshift/openstack-networking-generic-switch@7d7cd15bb64afe7a9d50ca91bd3bc4cad4c41e20
@@ -53,7 +53,7 @@ oslo.policy===6.0.0
 oslo.serialization===5.8.0
 oslo.service===4.5.1
 oslo.upgradecheck===2.6.0
-oslo.utils===9.2.0
+oslo.utils===10.2.0
 oslo.versionedobjects===3.12.0
 osprofiler===4.4.0
 paramiko===4.0.0
