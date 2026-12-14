@@ -11,10 +11,10 @@
 # Note: this will fail CI checks (check-requirements.sh) and the downstream
 # Cachito build pipeline, so revert before submitting a PR.
 
-ironic @ git+https://github.com/openshift/openstack-ironic@c7faf9a72df27bcb7215fc88bc5faf316723777d
-ironic-prometheus-exporter @ git+https://github.com/openshift/openstack-ironic-prometheus-exporter@b13452c56e888f4414557844c28dd8faa1facd5a
-sushy @ git+https://github.com/openshift/openstack-sushy@fed6f7b0ad50bbf51a59f3c4ef90b4cd5a328fd6
-networking-generic-switch @ git+https://github.com/openshift/openstack-networking-generic-switch@7d7cd15bb64afe7a9d50ca91bd3bc4cad4c41e20
+ironic @ git+https://github.com/openshift/openstack-ironic@88131b4888f39fe5d8a09e0712590ab8843868d0
+ironic-prometheus-exporter @ git+https://github.com/openshift/openstack-ironic-prometheus-exporter@f1a5f2ac9bf54d6b2b7a15fd1ca56034da3b595d
+sushy @ git+https://github.com/openshift/openstack-sushy@fe679d71fd4c864652302ef55123cf370c9413de
+networking-generic-switch @ git+https://github.com/openshift/openstack-networking-generic-switch@09226af75b67823af7c7fc59089224e53e7e1486
 
 # DIRECT DEPENDENCIES
 alembic===1.14.0
