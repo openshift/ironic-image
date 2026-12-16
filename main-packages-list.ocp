@@ -44,7 +44,7 @@ mod_ssl
 @PYTHON_PACKAGE_PREFIX@-mako
 @PYTHON_PACKAGE_PREFIX@-markupsafe >= 2.1.1
 @PYTHON_PACKAGE_PREFIX@-more-itertools >= 2.6
-@PYTHON_PACKAGE_PREFIX@-msgpack >= 0.6.2
+@PYTHON_PACKAGE_PREFIX@-msgpack >= 1.0.5-4.el9ocp
 @PYTHON_PACKAGE_PREFIX@-numpy
 @PYTHON_PACKAGE_PREFIX@-openvswitch >= 2.8.0
 @PYTHON_PACKAGE_PREFIX@-packaging >= 20.4
