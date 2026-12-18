@@ -14,3 +14,6 @@ build-okd:
 check-reqs:
 	./tools/check-requirements.sh
 
+.PHONY: startup-smoke
+startup-smoke:
+	./tools/startup-smoke-test.sh "$(IMAGE)" $(if $(ARTIFACT_DIR),"$(ARTIFACT_DIR)")
