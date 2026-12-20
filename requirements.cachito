@@ -1,5 +1,5 @@
-ironic @ git+https://github.com/openshift/openstack-ironic@88bf6332696a8e0a516cba4fb910e80d8bd72df1
-sushy @ git+https://github.com/openshift/openstack-sushy@7e116d10fef7b81bb15a99887697896ff5e31647
+ironic @ git+https://github.com/openshift/openstack-ironic@5e3aa8f19d2187af22e4c71ae712c42f71f29bc5
+sushy @ git+https://github.com/openshift/openstack-sushy@7f01ae7be1d644b32ec98de88941ee39f0cf7969
 
 proliantutils===2.16.3
 python-scciclient===0.17.0
