@@ -19,3 +19,9 @@ oc registry login
 
 Once the prerequisites are satisfied, the build can be triggered by running `make` or `podman build -f Dockerfile.ocp .` inside the repo directory.
 
+## Testing service startup locally
+
+Run `make startup-smoke IMAGE=<locally-built-image>` with rootless Podman to
+start the real Ironic API and conductor using isolated fake configuration.
+See [the startup smoke-test guide](tests/smoke/README.md) for prerequisites,
+artifacts, negative tests, and the CI execution contract.
